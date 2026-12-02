@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.swashtile" path="/org/gnome/shell/extensions/swashtile/">
+    <key name="toggle-tiling" type="as">
+      <default>['&lt;Super&gt;t']</default>
+    </key>
+    <key name="focus-next" type="as">
+      <default>['&lt;Super&gt;j']</default>
+    </key>
+    <key name="focus-previous" type="as">
+      <default>['&lt;Super&gt;k']</default>
+    </key>
+    <key name="shrink-master" type="as">
+      <default>['&lt;Super&gt;h']</default>
+    </key>
+    <key name="grow-master" type="as">
+      <default>['&lt;Super&gt;l']</default>
+    </key>
+    <key name="promote-to-master" type="as">
+      <default>['&lt;Super&gt;Return']</default>
+    </key>
+    <key name="toggle-monocle" type="as">
+      <default>['&lt;Super&gt;m']</default>
+    </key>
+    <key name="toggle-floating" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;space']</default>
+    </key>
+  </schema>
+</schemalist>

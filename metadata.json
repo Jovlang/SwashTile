@@ -1,0 +1,7 @@
+{
+    "uuid": "swashtile@local",
+    "name": "SwashTile",
+    "description": "Dynamic master-stack and monocle tiling per workspace.",
+    "shell-version": ["46"],
+    "settings-schema": "org.gnome.shell.extensions.swashtile"
+}
