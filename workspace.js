@@ -19,6 +19,14 @@ function isTileable(window) {
         !window.is_on_all_workspaces() && !window.is_above();
 }
 
+function canJoinLayout(window, record) {
+    if (record?.floating || window.minimized || window.is_fullscreen() || !window.allows_move())
+        return false;
+
+    const maximized = window.get_maximized();
+    return maximized ? !record?.original : window.allows_resize();
+}
+
 export class WorkspaceTiler {
     constructor() {
         this._manager = global.workspace_manager;
@@ -64,6 +72,12 @@ export class WorkspaceTiler {
 
     get active() {
         return this._workspaces.get(this._manager.get_active_workspace())?.enabled ?? false;
+    }
+
+    shouldSkipWindowEffect(window) {
+        return this._workspaces.get(window.get_workspace())?.enabled &&
+            isTileable(window) && canJoinLayout(window, this._windows.get(window)) &&
+            window.get_monitor() >= 0;
     }
 
     toggle() {
@@ -236,10 +250,7 @@ export class WorkspaceTiler {
             const monitors = new Map();
             for (const window of state.order) {
                 const record = this._windows.get(window);
-                const maximized = window.get_maximized();
-                if (record.floating || window.minimized || window.is_fullscreen() ||
-                    !window.allows_move() || (!maximized && !window.allows_resize()) ||
-                    (record.original && maximized)) {
+                if (!canJoinLayout(window, record)) {
                     record.target = null;
                     continue;
                 }

@@ -13,6 +13,8 @@ SwashTile er en GJS-utvidelse for GNOME Shell 46. Tiling slås på per arbeidsom
 
 Dra et vindu til en annen flis for å bytte plass med vinduet der. Layouten oppdateres når vinduer åpnes, lukkes, minimeres eller flyttes mellom arbeidsområder og skjermer. Vinduer som vises på alle arbeidsområder, dialoger og fullskjermvinduer håndteres av GNOME. Når tiling slås av, får flislagte vinduer tilbake geometrien de hadde før tiling. Et vindu som fremdeles er i fullskjerm, får den tilbake når det går ut av fullskjerm.
 
+Flislagte vinduer åpnes og lukkes uten animasjon. Flytende vinduer og dialoger følger GNOMEs vanlige animasjonsinnstillinger.
+
 På et aktivt arbeidsområde med tiling brukes Super+L til masterbredden. Skjermlås er tilgjengelig fra GNOMEs systemmeny. SwashTile gjenoppretter de berørte GNOME-hurtigtastene når du går til et arbeidsområde uten tiling eller deaktiverer utvidelsen.
 
 ## Installer

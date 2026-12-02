@@ -1,4 +1,5 @@
 import Gio from 'gi://Gio';
+import GObject from 'gi://GObject';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 
@@ -48,9 +49,23 @@ export default class SwashTileExtension extends Extension {
                 this._syncBindings();
             }
         });
+
+        // Emission hooks run before Shell's map and destroy handlers choose the effect.
+        this._windowEffectHooks = ['map', 'destroy'].map(name => {
+            const signal = GObject.signal_lookup(name, Shell.WM.$gtype);
+            const hook = GObject.signal_add_emission_hook(signal, 0, (_hint, [, actor]) => {
+                if (this._tiler.shouldSkipWindowEffect(actor.meta_window))
+                    Main.wm.skipNextEffect(actor);
+                return true;
+            });
+            return [signal, hook];
+        });
     }
 
     disable() {
+        for (const [signal, hook] of this._windowEffectHooks)
+            GObject.signal_remove_emission_hook(signal, hook);
+        this._windowEffectHooks = [];
         global.workspace_manager.disconnect(this._workspaceSignal);
         this._settings.disconnect(this._settingsSignal);
         Main.wm.removeKeybinding('toggle-tiling');
