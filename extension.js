@@ -6,6 +6,7 @@ import Shell from 'gi://Shell';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import {FocusBorder} from './focusBorder.js';
 import {WorkspaceTiler} from './workspace.js';
 
 const ACTIONS = {
@@ -34,15 +35,19 @@ export default class SwashTileExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._tiler = new WorkspaceTiler();
+        this._focusBorder = new FocusBorder(this._tiler);
         this._overrides = [];
         this._workspaceBindings = [];
 
         this._addBinding('toggle-tiling', () => {
             this._tiler.toggle();
+            this._focusBorder.update();
             this._syncBindings();
         });
-        this._workspaceSignal = global.workspace_manager.connect('active-workspace-changed',
-            () => this._syncBindings());
+        this._workspaceSignal = global.workspace_manager.connect('active-workspace-changed', () => {
+            this._focusBorder.update();
+            this._syncBindings();
+        });
         this._settingsSignal = this._settings.connect('changed', (_settings, key) => {
             if (Object.hasOwn(ACTIONS, key) && this._tiler.active) {
                 this._removeWorkspaceBindings();
@@ -70,6 +75,8 @@ export default class SwashTileExtension extends Extension {
         this._settings.disconnect(this._settingsSignal);
         Main.wm.removeKeybinding('toggle-tiling');
         this._removeWorkspaceBindings();
+        this._focusBorder.destroy();
+        this._focusBorder = null;
         this._tiler.destroy();
         this._tiler = null;
         this._settings = null;

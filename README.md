@@ -15,6 +15,8 @@ Dra et vindu til en annen flis for å bytte plass med vinduet der. Layouten oppd
 
 Flislagte vinduer åpnes og lukkes uten animasjon. Flytende vinduer og dialoger følger GNOMEs vanlige animasjonsinnstillinger.
 
+På arbeidsområder med tiling får det fokuserte vinduet en 2 px ramme i GNOME-temaets aksentfarge. Rammen tegnes innenfor vinduskanten, slik at vinduene fortsatt ligger kant i kant.
+
 Med Ubuntu sin Mutter-versjon får flislagte Wayland-vinduer beskjed om hvilke kanter som er flislagt. GNOME Terminal bruker dette til å fylle flisen uten å runde vindusmålene til hele tegnceller.
 
 På et aktivt arbeidsområde med tiling brukes Super+L til masterbredden. Skjermlås er tilgjengelig fra GNOMEs systemmeny. SwashTile gjenoppretter de berørte GNOME-hurtigtastene når du går til et arbeidsområde uten tiling eller deaktiverer utvidelsen.
@@ -24,7 +26,7 @@ På et aktivt arbeidsområde med tiling brukes Super+L til masterbredden. Skjerm
 Kjør fra prosjektmappen.
 
 ```sh
-gnome-extensions pack --force --extra-source=layout.js --extra-source=workspace.js
+gnome-extensions pack --force --extra-source=layout.js --extra-source=workspace.js --extra-source=focusBorder.js
 gnome-extensions install --force swashtile@local.shell-extension.zip
 ```
 
