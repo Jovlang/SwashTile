@@ -15,6 +15,8 @@ Dra et vindu til en annen flis for å bytte plass med vinduet der. Layouten oppd
 
 Flislagte vinduer åpnes og lukkes uten animasjon. Flytende vinduer og dialoger følger GNOMEs vanlige animasjonsinnstillinger.
 
+Med Ubuntu sin Mutter-versjon får flislagte Wayland-vinduer beskjed om hvilke kanter som er flislagt. GNOME Terminal bruker dette til å fylle flisen uten å runde vindusmålene til hele tegnceller.
+
 På et aktivt arbeidsområde med tiling brukes Super+L til masterbredden. Skjermlås er tilgjengelig fra GNOMEs systemmeny. SwashTile gjenoppretter de berørte GNOME-hurtigtastene når du går til et arbeidsområde uten tiling eller deaktiverer utvidelsen.
 
 ## Installer

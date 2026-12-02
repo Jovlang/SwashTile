@@ -27,6 +27,37 @@ function canJoinLayout(window, record) {
     return maximized ? !record?.original : window.allows_resize();
 }
 
+function setTileEdges(window, record, rect, area) {
+    // Ubuntu's Mutter can tell Wayland clients that a window is tiled.
+    // GNOME Terminal drops its character-cell size increments in that state.
+    if (typeof window.override_constraints !== 'function' ||
+        window.get_client_type() !== Meta.WindowClientType.WAYLAND)
+        return false;
+
+    const {MONITOR, WINDOW} = Meta.WindowConstraint;
+    const edges = [
+        rect.y === area.y ? MONITOR : WINDOW,
+        rect.x === area.x ? MONITOR : WINDOW,
+        rect.x + rect.width === area.x + area.width ? MONITOR : WINDOW,
+        rect.y + rect.height === area.y + area.height ? MONITOR : WINDOW,
+    ];
+    if (record.edges && edges.every((edge, index) => edge === record.edges[index]))
+        return false;
+
+    window.override_constraints(...edges);
+    record.edges = edges;
+    return true;
+}
+
+function clearTileEdges(window, record) {
+    if (!record.edges)
+        return;
+
+    const {NONE} = Meta.WindowConstraint;
+    window.override_constraints(NONE, NONE, NONE, NONE);
+    record.edges = null;
+}
+
 export class WorkspaceTiler {
     constructor() {
         this._manager = global.workspace_manager;
@@ -188,7 +219,7 @@ export class WorkspaceTiler {
         if (window.is_override_redirect() || this._windows.has(window))
             return;
 
-        const record = {ready, floating: false, original: null, target: null, signals: []};
+        const record = {ready, floating: false, original: null, target: null, edges: null, signals: []};
         this._windows.set(window, record);
         for (const signal of [
             'workspace-changed', 'monitor-changed', 'notify::on-all-workspaces',
@@ -251,6 +282,7 @@ export class WorkspaceTiler {
             for (const window of state.order) {
                 const record = this._windows.get(window);
                 if (!canJoinLayout(window, record)) {
+                    clearTileEdges(window, record);
                     record.target = null;
                     continue;
                 }
@@ -282,7 +314,8 @@ export class WorkspaceTiler {
                         record.original = {rect: rectToRestore, area, maximized};
                     }
                     state.tiles.set(window, rect);
-                    moveResize(window, rect, !record.target || !sameRect(record.target, rect));
+                    const edgesChanged = setTileEdges(window, record, rect, area);
+                    moveResize(window, rect, edgesChanged || !record.target || !sameRect(record.target, rect));
                     record.target = rect;
                 });
             }
@@ -290,6 +323,7 @@ export class WorkspaceTiler {
     }
 
     _restore(window, record) {
+        clearTileEdges(window, record);
         const {rect, area, maximized} = record.original;
         record.original = null;
         record.target = null;
