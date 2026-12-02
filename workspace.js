@@ -3,6 +3,8 @@ import Meta from 'gi://Meta';
 
 import {calculateLayout, clampMasterRatio, DEFAULT_MASTER_RATIO, MASTER_RATIO_STEP} from './layout.js';
 
+const WINDOW_GAP = 2;
+
 function sameRect(first, second) {
     return first.x === second.x && first.y === second.y &&
         first.width === second.width && first.height === second.height;
@@ -119,6 +121,7 @@ export class WorkspaceTiler {
                 enabled: false,
                 ratio: DEFAULT_MASTER_RATIO,
                 monocle: false,
+                gaps: true,
                 order: [],
                 tiles: new Map(),
             };
@@ -171,6 +174,14 @@ export class WorkspaceTiler {
         if (!state?.enabled)
             return;
         state.monocle = !state.monocle;
+        this._queueLayout();
+    }
+
+    toggleGaps() {
+        const state = this._workspaces.get(this._manager.get_active_workspace());
+        if (!state?.enabled)
+            return;
+        state.gaps = !state.gaps;
         this._queueLayout();
     }
 
@@ -296,7 +307,8 @@ export class WorkspaceTiler {
 
             for (const [monitor, windows] of monitors) {
                 const area = workspace.get_work_area_for_monitor(monitor);
-                const rectangles = calculateLayout(area, windows.length, state.ratio, state.monocle);
+                const gap = state.gaps ? WINDOW_GAP : 0;
+                const rectangles = calculateLayout(area, windows.length, state.ratio, state.monocle, gap);
                 rectangles.forEach((rect, index) => {
                     const window = windows[index];
                     const record = this._windows.get(window);

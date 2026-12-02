@@ -16,12 +16,13 @@ const ACTIONS = {
     'grow-master': (tiler) => tiler.adjustMaster(1),
     'promote-to-master': (tiler) => tiler.promote(),
     'toggle-monocle': (tiler) => tiler.toggleMonocle(),
+    'toggle-gaps': (tiler) => tiler.toggleGaps(),
     'toggle-floating': (tiler) => tiler.toggleFloating(),
 };
 
 const GNOME_BINDINGS = {
     'org.gnome.desktop.wm.keybindings': ['toggle-maximized', 'switch-input-source-backward'],
-    'org.gnome.shell.keybindings': ['toggle-message-tray'],
+    'org.gnome.shell.keybindings': ['toggle-message-tray', 'focus-active-notification'],
     'org.gnome.settings-daemon.plugins.media-keys': ['screensaver'],
 };
 

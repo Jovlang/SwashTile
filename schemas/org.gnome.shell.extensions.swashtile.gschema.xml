@@ -5,7 +5,7 @@
       <default>['&lt;Super&gt;t']</default>
     </key>
     <key name="focus-next" type="as">
-      <default>['&lt;Super&gt;j']</default>
+      <default>['&lt;Super&gt;j', '&lt;Super&gt;n']</default>
     </key>
     <key name="focus-previous" type="as">
       <default>['&lt;Super&gt;k']</default>
@@ -21,6 +21,9 @@
     </key>
     <key name="toggle-monocle" type="as">
       <default>['&lt;Super&gt;m']</default>
+    </key>
+    <key name="toggle-gaps" type="as">
+      <default>['&lt;Super&gt;g']</default>
     </key>
     <key name="toggle-floating" type="as">
       <default>['&lt;Super&gt;&lt;Shift&gt;space']</default>
