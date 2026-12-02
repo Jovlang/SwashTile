@@ -31,7 +31,7 @@ export class FocusBorder {
 
     update() {
         const workspace = global.workspace_manager.get_active_workspace();
-        if (!this._tiler.active || Main.overview.visible || !this._window ||
+        if (!this._tiler.active || this._tiler.monocle || Main.overview.visible || !this._window ||
             this._window.minimized || !this._window.located_on_workspace(workspace) ||
             !this._actor?.mapped || this._actor.get_parent() !== global.window_group) {
             this._border.hide();

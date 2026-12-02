@@ -15,7 +15,10 @@ const ACTIONS = {
     'shrink-master': (tiler) => tiler.adjustMaster(-1),
     'grow-master': (tiler) => tiler.adjustMaster(1),
     'promote-to-master': (tiler) => tiler.promote(),
-    'toggle-monocle': (tiler) => tiler.toggleMonocle(),
+    'toggle-monocle': (tiler, border) => {
+        tiler.toggleMonocle();
+        border.update();
+    },
     'toggle-gaps': (tiler) => tiler.toggleGaps(),
     'toggle-floating': (tiler) => tiler.toggleFloating(),
 };
@@ -102,7 +105,7 @@ export default class SwashTileExtension extends Extension {
         for (const [name, action] of Object.entries(ACTIONS)) {
             this._addBinding(name, () => {
                 if (this._tiler.active)
-                    action(this._tiler);
+                    action(this._tiler, this._focusBorder);
             });
             this._workspaceBindings.push(name);
         }

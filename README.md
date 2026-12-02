@@ -19,7 +19,7 @@ Flislagte vinduer åpnes og lukkes uten animasjon. Flytende vinduer og dialoger 
 
 I master–stack er 2 px mellomrom mellom flislagte vinduer slått på som standard. Et enkelt vindu fyller hele arbeidsområdet på skjermen sin.
 
-På arbeidsområder med tiling får det fokuserte vinduet en 2 px ramme i GNOME-temaets aksentfarge. Rammen tegnes innenfor vinduskanten.
+I master–stack får det fokuserte vinduet en 2 px ramme i GNOME-temaets aksentfarge. Rammen tegnes innenfor vinduskanten.
 
 Med Ubuntu sin Mutter-versjon får flislagte Wayland-vinduer beskjed om hvilke kanter som er flislagt. GNOME Terminal bruker dette til å fylle flisen uten å runde vindusmålene til hele tegnceller.
 

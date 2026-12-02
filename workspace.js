@@ -107,6 +107,10 @@ export class WorkspaceTiler {
         return this._workspaces.get(this._manager.get_active_workspace())?.enabled ?? false;
     }
 
+    get monocle() {
+        return this._workspaces.get(this._manager.get_active_workspace())?.monocle ?? false;
+    }
+
     shouldSkipWindowEffect(window) {
         return this._workspaces.get(window.get_workspace())?.enabled &&
             isTileable(window) && canJoinLayout(window, this._windows.get(window)) &&
