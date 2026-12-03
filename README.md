@@ -1,6 +1,6 @@
 # SwashTile
 
-SwashTile er en GJS-utvidelse for GNOME Shell 46. Tiling slås på per arbeidsområde. Mastervinduet starter med 60 % av arbeidsbredden til venstre, og resten av vinduene stables til høyre. Med monocle fyller hvert flislagte vindu arbeidsområdet på skjermen sin.
+SwashTile er en GJS-utvidelse for GNOME Shell 46 og 50. Tiling slås på per arbeidsområde. Mastervinduet starter med 60 % av arbeidsbredden til venstre, og resten av vinduene stables til høyre. Med monocle fyller hvert flislagte vindu arbeidsområdet på skjermen sin.
 
 | Hurtigtast | Handling |
 | --- | --- |

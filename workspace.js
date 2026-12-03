@@ -21,11 +21,29 @@ function isTileable(window) {
         !window.is_on_all_workspaces() && !window.is_above();
 }
 
+function getMaximizeFlags(window) {
+    return window.get_maximize_flags?.() ?? window.get_maximized();
+}
+
+function maximize(window, flags) {
+    if (window.set_maximize_flags)
+        window.set_maximize_flags(flags);
+    else
+        window.maximize(flags);
+}
+
+function unmaximize(window, flags) {
+    if (window.set_unmaximize_flags)
+        window.set_unmaximize_flags(flags);
+    else
+        window.unmaximize(flags);
+}
+
 function canJoinLayout(window, record) {
     if (record?.floating || window.minimized || window.is_fullscreen() || !window.allows_move())
         return false;
 
-    const maximized = window.get_maximized();
+    const maximized = getMaximizeFlags(window);
     return maximized ? !record?.original : window.allows_resize();
 }
 
@@ -79,6 +97,8 @@ export class WorkspaceTiler {
             }
         });
         this._connect(global.display, 'workareas-changed', () => this._queueLayout());
+        this._connect(global.display, 'window-entered-monitor', () => this._queueLayout());
+        this._connect(global.display, 'window-left-monitor', () => this._queueLayout());
         this._connect(global.display, 'grab-op-begin', (_display, window) => {
             this._grabbed = window;
         });
@@ -237,7 +257,7 @@ export class WorkspaceTiler {
         const record = {ready, floating: false, original: null, target: null, edges: null, signals: []};
         this._windows.set(window, record);
         for (const signal of [
-            'workspace-changed', 'monitor-changed', 'notify::on-all-workspaces',
+            'workspace-changed', 'notify::on-all-workspaces',
             'notify::window-type', 'notify::above', 'notify::resizeable', 'notify::minimized',
             'notify::fullscreen', 'notify::maximized-horizontally', 'notify::maximized-vertically',
         ])
@@ -317,10 +337,10 @@ export class WorkspaceTiler {
                     const window = windows[index];
                     const record = this._windows.get(window);
                     if (!record.original) {
-                        const maximized = window.get_maximized();
+                        const maximized = getMaximizeFlags(window);
                         const originalFrame = window.get_frame_rect();
                         if (maximized)
-                            window.unmaximize(maximized);
+                            unmaximize(window, maximized);
                         const normalFrame = window.get_frame_rect();
                         // Mutter reports a native side tile as vertically maximized.
                         const rectToRestore = maximized === Meta.MaximizeFlags.VERTICAL
@@ -343,9 +363,9 @@ export class WorkspaceTiler {
         const {rect, area, maximized} = record.original;
         record.original = null;
         record.target = null;
-        const currentMaximized = window.get_maximized();
+        const currentMaximized = getMaximizeFlags(window);
         if (currentMaximized)
-            window.unmaximize(currentMaximized);
+            unmaximize(window, currentMaximized);
 
         const monitor = window.get_monitor();
         if (monitor >= 0) {
@@ -363,7 +383,7 @@ export class WorkspaceTiler {
         }
 
         if (maximized)
-            window.maximize(maximized);
+            maximize(window, maximized);
     }
 
     _reorderAfterMove(window, operation) {
@@ -371,7 +391,7 @@ export class WorkspaceTiler {
             Meta.GrabOp.KEYBOARD_MOVING].includes(operation) || !window)
             return;
         const state = this._workspaces.get(window.get_workspace());
-        if (!state?.enabled || state.monocle || !state.tiles.has(window) || window.get_maximized())
+        if (!state?.enabled || state.monocle || !state.tiles.has(window) || getMaximizeFlags(window))
             return;
 
         let [x, y] = global.get_pointer();
